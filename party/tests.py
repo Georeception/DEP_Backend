@@ -2,11 +2,36 @@ import json
 from io import BytesIO
 from unittest.mock import patch
 
+from django.forms import Textarea
 from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 
+from party.admin import EventAdminForm, NationalLeadershipAdminForm, NewsAdminForm
 from party.models.locations import County, Constituency, Ward
 from party.models.membership import Membership
+from party.widgets import TiptapWidget
+
+
+class TiptapAdminWidgetTests(TestCase):
+    def test_rich_text_admin_forms_use_tiptap_only_for_content_fields(self):
+        rich_text_fields = (
+            (NewsAdminForm, 'content'),
+            (EventAdminForm, 'content'),
+            (NationalLeadershipAdminForm, 'bio'),
+        )
+
+        for form_class, field_name in rich_text_fields:
+            with self.subTest(form=form_class.__name__, field=field_name):
+                self.assertIsInstance(form_class.base_fields[field_name].widget, TiptapWidget)
+
+        self.assertIsInstance(NewsAdminForm.base_fields['description'].widget, Textarea)
+        self.assertNotIsInstance(NewsAdminForm.base_fields['description'].widget, TiptapWidget)
+
+    def test_widget_loads_compiled_editor_assets(self):
+        media = TiptapWidget().media
+
+        self.assertIn('party/js/tiptap-admin.js', media._js)
+        self.assertIn('party/css/tiptap-admin.css', media._css['all'])
 
 
 class MembershipPaystackTests(TestCase):

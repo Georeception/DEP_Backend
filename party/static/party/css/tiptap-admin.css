@@ -1,0 +1,82 @@
+.tiptap-admin-editor {
+  border: 1px solid var(--border-color, #8c8f94);
+  border-radius: 4px;
+  background: var(--body-bg, #fff);
+  max-width: 100%;
+}
+
+.tiptap-admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid var(--border-color, #dcdcde);
+}
+
+.tiptap-admin-toolbar button,
+.tiptap-admin-toolbar select {
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-color, #8c8f94);
+  border-radius: 3px;
+  background: var(--button-bg, #f6f7f7);
+  color: var(--body-fg, #1d2327);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tiptap-admin-toolbar button:hover,
+.tiptap-admin-toolbar button.is-active {
+  background: var(--primary, #2271b1);
+  color: #fff;
+}
+
+.tiptap-admin-surface {
+  min-height: 400px;
+  padding: 12px;
+  overflow: auto;
+}
+
+.tiptap-admin-surface .tiptap {
+  min-height: 375px;
+  outline: none;
+}
+
+.tiptap-admin-surface .tiptap > :first-child {
+  margin-top: 0;
+}
+
+.tiptap-admin-surface .tiptap img,
+.tiptap-admin-surface .tiptap video {
+  max-width: 100%;
+  height: auto;
+}
+
+.tiptap-admin-surface .tiptap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tiptap-admin-surface .tiptap th,
+.tiptap-admin-surface .tiptap td {
+  min-width: 80px;
+  padding: 6px;
+  border: 1px solid #8c8f94;
+  vertical-align: top;
+}
+
+.tiptap-admin-source-mode {
+  min-height: 400px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-family-monospace, monospace);
+}
+
+.tiptap-source-hidden {
+  display: none !important;
+}
+
+.tiptap-admin-error {
+  margin: 8px 0;
+  color: #b32d2e;
+}

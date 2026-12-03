@@ -55,7 +55,6 @@ INSTALLED_APPS = [
     # Third party apps
     'rest_framework',
     'corsheaders',
-    'froala_editor',
     'rest_framework_simplejwt',
     'cloudinary_storage',
     
@@ -292,27 +291,6 @@ if not DEBUG:
     SECURE_HSTS_SECONDS = 31536000  # 1 year
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
-
-# Froala Editor settings
-FROALA_EDITOR_OPTIONS = {
-    'height': 400,
-    'toolbarInline': False,
-    'toolbarButtons': [
-        'fullscreen', 'bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript',
-        'fontFamily', 'fontSize', 'textColor', 'backgroundColor', 'inlineClass', 'inlineStyle',
-        'paragraphStyle', 'lineHeight', 'paragraphFormat', 'align', 'formatOL', 'formatUL',
-        'outdent', 'indent', 'quote', 'insertLink', 'insertImage', 'insertVideo', 'insertTable',
-        'undo', 'redo', 'clearFormatting', 'selectAll', 'html'
-    ],
-    'imageUploadURL': '/api/upload_image/',
-    'imageUploadParams': {
-        'type': 'image'
-    },
-    'imageMaxSize': 5 * 1024 * 1024,  # 5MB
-    'imageAllowedTypes': ['jpeg', 'jpg', 'png', 'gif'],
-    'videoMaxSize': 20 * 1024 * 1024,  # 20MB
-    'videoAllowedTypes': ['mp4', 'webm', 'ogg'],
-}
 
 # Logging Configuration
 LOGGING = {

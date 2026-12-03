@@ -27,6 +27,12 @@ db.sqlite3
 db.sqlite3-journal
 media/
 static/
+!party/static/
+!party/static/party/
+!party/static/party/css/
+!party/static/party/css/tiptap-admin.css
+!party/static/party/js/
+!party/static/party/js/tiptap-admin.js
 
 # Environment variables
 .env

@@ -1,3 +1,4 @@
+from django import forms
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.utils.translation import gettext_lazy as _
@@ -13,6 +14,7 @@ from .models import (
 )
 from .models.locations import County, Constituency, Ward
 from .models.shop import PickupLocation
+from .widgets import TiptapWidget
 
 # Location Admin
 @admin.register(County)
@@ -65,6 +67,13 @@ class CustomUserAdmin(UserAdmin):
     )
 
 # News Admin
+class NewsAdminForm(forms.ModelForm):
+    class Meta:
+        model = News
+        fields = '__all__'
+        widgets = {'content': TiptapWidget()}
+
+
 @admin.register(NewsCategory)
 class NewsCategoryAdmin(admin.ModelAdmin):
     list_display = ('name', 'slug',)
@@ -73,6 +82,7 @@ class NewsCategoryAdmin(admin.ModelAdmin):
 
 @admin.register(News)
 class NewsAdmin(admin.ModelAdmin):
+    form = NewsAdminForm
     list_display = ('title', 'category', 'author', 'is_published', 'created_at',)
     list_filter = ('is_published', 'category', 'created_at',)
     search_fields = ('title', 'content',)
@@ -80,6 +90,13 @@ class NewsAdmin(admin.ModelAdmin):
     date_hierarchy = 'created_at'
 
 # Event Admin
+class EventAdminForm(forms.ModelForm):
+    class Meta:
+        model = Event
+        fields = '__all__'
+        widgets = {'content': TiptapWidget()}
+
+
 @admin.register(EventCategory)
 class EventCategoryAdmin(admin.ModelAdmin):
     list_display = ('name', 'slug',)
@@ -88,6 +105,7 @@ class EventCategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
+    form = EventAdminForm
     list_display = ('title', 'category', 'start_date', 'end_date', 'is_published',)
     list_filter = ('is_published', 'category', 'start_date',)
     search_fields = ('title', 'description',)
@@ -116,6 +134,13 @@ class GalleryAdmin(admin.ModelAdmin):
     date_hierarchy = 'created_at'
 
 # Leadership Admin
+class NationalLeadershipAdminForm(forms.ModelForm):
+    class Meta:
+        model = NationalLeadership
+        fields = '__all__'
+        widgets = {'bio': TiptapWidget()}
+
+
 @admin.register(LeadershipPosition)
 class LeadershipPositionAdmin(admin.ModelAdmin):
     list_display = ('title', 'slug', 'order',)
@@ -125,6 +150,7 @@ class LeadershipPositionAdmin(admin.ModelAdmin):
 
 @admin.register(NationalLeadership)
 class NationalLeadershipAdmin(admin.ModelAdmin):
+    form = NationalLeadershipAdminForm
     list_display = ('user', 'position', 'start_date', 'end_date', 'is_active',)
     list_filter = ('is_active', 'position', 'start_date',)
     search_fields = ('user__email', 'position__title',)

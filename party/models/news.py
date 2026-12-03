@@ -1,6 +1,5 @@
 from django.db import models
 from django.utils.text import slugify
-from froala_editor.fields import FroalaField
 from .user import User
 import cloudinary
 from django.conf import settings
@@ -30,7 +29,7 @@ class News(models.Model):
     slug = models.SlugField(unique=True)
     description = models.TextField()  # Preview description
     preview_image = models.ImageField(upload_to='news/previews/', storage=MediaCloudinaryStorage())
-    content = FroalaField()  # Full article content with rich text editor
+    content = models.TextField()
     category = models.ForeignKey(NewsCategory, on_delete=models.CASCADE, related_name='news')
     author = models.ForeignKey(User, on_delete=models.CASCADE, related_name='news')
     image = models.ImageField(upload_to='news/', storage=MediaCloudinaryStorage(), null=True, blank=True)

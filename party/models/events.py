@@ -1,6 +1,5 @@
 from django.db import models
 from django.utils.text import slugify
-from froala_editor.fields import FroalaField
 from .user import User
 import cloudinary
 from django.conf import settings
@@ -27,7 +26,7 @@ class Event(models.Model):
     slug = models.SlugField(unique=True)
     description = models.TextField()  # Preview description
     preview_image = models.ImageField(upload_to='events/previews/', storage=MediaCloudinaryStorage())
-    content = FroalaField()  # Full event details with rich text editor
+    content = models.TextField()
     category = models.ForeignKey(EventCategory, on_delete=models.CASCADE)
     start_date = models.DateTimeField()
     end_date = models.DateTimeField()
