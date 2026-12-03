@@ -49,7 +49,7 @@ class Membership(models.Model):
         ('not_sure', 'Not Sure'),
     ]
 
-    FREE_REGISTRATION_END = date(2026, 11, 30)
+    FREE_REGISTRATION_END = date(2026, 12, 31)
 
     PAYMENT_STATUS = [
         ('pending', 'Pending'),

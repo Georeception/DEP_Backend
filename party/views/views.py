@@ -299,7 +299,7 @@ class MembershipViewSet(viewsets.ModelViewSet):
         email = validated_data.get('email')
         if Membership.is_free_registration_period():
             return Response(
-                {'detail': 'Registration is free until 30 November 2026. Submit a free membership application instead.'},
+                {'detail': 'Registration is free until 31 December 2026. Submit a free membership application instead.'},
                 status=status.HTTP_400_BAD_REQUEST,
             )
         if not expected_amount or not email:
