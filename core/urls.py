@@ -25,7 +25,7 @@ from party.views.views import (
     EventViewSet, EventCategoryViewSet, EventRegistrationViewSet,
     GalleryViewSet, GalleryCategoryViewSet,
     NationalLeadershipViewSet, LeadershipPositionViewSet,
-    DonationViewSet, ProductViewSet, ProductCategoryViewSet,
+    DonationViewSet, FinancialDocumentViewSet, ProductViewSet, ProductCategoryViewSet,
     OrderViewSet, OrderItemViewSet, MembershipPlanViewSet,
     MembershipViewSet, UserViewSet, CountyViewSet,
     ConstituencyViewSet, WardViewSet, FileUploadView
@@ -45,6 +45,7 @@ router.register(r'gallery-categories', GalleryCategoryViewSet)
 router.register(r'leadership', NationalLeadershipViewSet)
 router.register(r'leadership-positions', LeadershipPositionViewSet)
 router.register(r'donations', DonationViewSet)
+router.register(r'financial-documents', FinancialDocumentViewSet, basename='financial-document')
 router.register(r'products', ProductViewSet)
 router.register(r'product-categories', ProductCategoryViewSet)
 router.register(r'orders', OrderViewSet, basename='order')

@@ -21,14 +21,14 @@ import cloudinary.uploader
 from ..models import (
     User, News, NewsCategory, Event, EventCategory, EventRegistration, Gallery, GalleryCategory,
     NationalLeadership, LeadershipPosition, Donation, Product, ProductCategory, Order, OrderItem,
-    MembershipPlan, Membership
+    MembershipPlan, Membership, FinancialDocument
 )
 from ..serializers import (
     UserRegistrationSerializer, UserSerializer,
     NewsSerializer, NewsCategorySerializer,
     EventSerializer, EventCategorySerializer, EventRegistrationSerializer,
     GallerySerializer, GalleryCategorySerializer, NationalLeadershipSerializer,
-    LeadershipPositionSerializer, DonationSerializer, ProductSerializer,
+    LeadershipPositionSerializer, DonationSerializer, FinancialDocumentSerializer, ProductSerializer,
     ProductCategorySerializer, OrderSerializer, OrderItemSerializer,
     MembershipPlanSerializer, MembershipSerializer, CountySerializer, CountyDetailSerializer
 )
@@ -163,6 +163,11 @@ class GalleryViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(uploaded_by=self.request.user)
+
+class FinancialDocumentViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = FinancialDocument.objects.all()
+    serializer_class = FinancialDocumentSerializer
+    permission_classes = [permissions.AllowAny]
 
 # Leadership Views
 class LeadershipPositionViewSet(viewsets.ModelViewSet):

@@ -4,7 +4,7 @@ from django.contrib.auth.password_validation import validate_password
 from .models import (
     User, News, NewsCategory, Event, EventCategory, EventRegistration,
     Gallery, GalleryCategory, NationalLeadership, LeadershipPosition,
-    Donation, Product, ProductCategory, Order, OrderItem, Review,
+    Donation, FinancialDocument, Product, ProductCategory, Order, OrderItem, Review,
     MembershipPlan, Membership
 )
 from .models.locations import County, Constituency, Ward
@@ -179,6 +179,17 @@ class DonationSerializer(serializers.ModelSerializer):
         model = Donation
         fields = '__all__'
         read_only_fields = ('created_at', 'updated_at')
+
+class FinancialDocumentSerializer(serializers.ModelSerializer):
+    document_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FinancialDocument
+        fields = ('id', 'title', 'document_name', 'document', 'document_url', 'uploaded_at')
+        read_only_fields = ('id', 'uploaded_at')
+
+    def get_document_url(self, obj):
+        return obj.document.url if obj.document else None
 
 # Shop Serializers
 class ProductCategorySerializer(serializers.ModelSerializer):

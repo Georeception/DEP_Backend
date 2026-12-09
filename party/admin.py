@@ -9,7 +9,7 @@ from datetime import datetime
 from .models import (
     User, News, NewsCategory, Event, EventCategory, EventRegistration,
     Gallery, GalleryCategory, NationalLeadership, LeadershipPosition,
-    Donation, Product, ProductCategory, Order, OrderItem,
+    Donation, FinancialDocument, Product, ProductCategory, Order, OrderItem,
     MembershipPlan, Membership, NewsletterSubscription
 )
 from .models.locations import County, Constituency, Ward
@@ -163,6 +163,12 @@ class DonationAdmin(admin.ModelAdmin):
     list_filter = ('status', 'payment_method', 'created_at',)
     search_fields = ('donor_name', 'donor_email', 'transaction_id',)
     date_hierarchy = 'created_at'
+
+@admin.register(FinancialDocument)
+class FinancialDocumentAdmin(admin.ModelAdmin):
+    list_display = ('title', 'document_name', 'uploaded_at')
+    search_fields = ('title', 'document_name')
+    ordering = ('-uploaded_at',)
 
 # Shop Admin
 @admin.register(ProductCategory)

@@ -4,6 +4,7 @@ from .events import Event, EventCategory, EventRegistration
 from .gallery import Gallery, GalleryCategory
 from .leadership import NationalLeadership, LeadershipPosition
 from .donate import Donation
+from .financial_document import FinancialDocument
 from .shop import Product, ProductCategory, Order, OrderItem, Review
 from .membership import MembershipPlan, Membership
 from .newsletter import NewsletterSubscription
@@ -20,6 +21,7 @@ __all__ = [
     'NationalLeadership',
     'LeadershipPosition',
     'Donation',
+    'FinancialDocument',
     'Product',
     'ProductCategory',
     'Order',
