@@ -1,15 +1,41 @@
 import json
 from io import BytesIO
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from django.forms import Textarea
-from django.test import TestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 from rest_framework.test import APIClient
 
 from party.admin import EventAdminForm, NationalLeadershipAdminForm, NewsAdminForm
 from party.models.locations import County, Constituency, Ward
 from party.models.membership import Membership
+from party.serializers import FinancialDocumentSerializer
 from party.widgets import TiptapWidget
+
+
+class FinancialDocumentDownloadUrlTests(SimpleTestCase):
+    @patch('party.serializers.private_download_url', return_value='https://cloudinary.test/download')
+    def test_document_url_uses_cloudinary_private_download(self, mock_private_download_url):
+        document = SimpleNamespace(
+            document=SimpleNamespace(name='media/financial-documents/statement.pdf'),
+        )
+
+        url = FinancialDocumentSerializer().get_document_url(document)
+
+        self.assertEqual(url, 'https://cloudinary.test/download')
+        mock_private_download_url.assert_called_once_with(
+            'media/financial-documents/statement.pdf',
+            format=None,
+            resource_type='raw',
+            type='upload',
+            attachment=True,
+        )
+
+    def test_document_url_is_empty_without_a_file(self):
+        document = SimpleNamespace(document=None)
+
+        self.assertIsNone(FinancialDocumentSerializer().get_document_url(document))
 
 
 class TiptapAdminWidgetTests(TestCase):

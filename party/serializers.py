@@ -10,6 +10,7 @@ from .models import (
 from .models.locations import County, Constituency, Ward
 from django.conf import settings
 import cloudinary
+from cloudinary.utils import private_download_url
 from .models.shop import PickupLocation
 
 # User Serializers
@@ -189,7 +190,15 @@ class FinancialDocumentSerializer(serializers.ModelSerializer):
         read_only_fields = ('id', 'uploaded_at')
 
     def get_document_url(self, obj):
-        return obj.document.url if obj.document else None
+        if not obj.document:
+            return None
+        return private_download_url(
+            obj.document.name,
+            format=None,
+            resource_type='raw',
+            type='upload',
+            attachment=True,
+        )
 
 # Shop Serializers
 class ProductCategorySerializer(serializers.ModelSerializer):
