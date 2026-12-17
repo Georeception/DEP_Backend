@@ -83,7 +83,7 @@ class MembershipPaystackTests(TestCase):
             },
         }
 
-    @override_settings(PAYSTACK_SECRET_KEY='test-secret')
+    @override_settings(PAYSTACK_SECRET_KEY='test-secret', PAYMENTS_ENABLED=True)
     @patch('party.views.views.urlopen')
     @patch.object(Membership, 'is_free_registration_period', return_value=False)
     def test_verified_paystack_payment_creates_completed_guest_membership(self, mock_free_period, mock_urlopen):
@@ -111,7 +111,7 @@ class MembershipPaystackTests(TestCase):
         self.assertEqual(Membership.objects.count(), 1)
         mock_urlopen.assert_called_once()
 
-    @override_settings(PAYSTACK_SECRET_KEY='test-secret')
+    @override_settings(PAYSTACK_SECRET_KEY='test-secret', PAYMENTS_ENABLED=True)
     @patch('party.views.views.urlopen')
     @patch.object(Membership, 'is_free_registration_period', return_value=False)
     def test_repeating_verified_reference_does_not_create_duplicate_membership(self, mock_free_period, mock_urlopen):
@@ -141,7 +141,7 @@ class MembershipPaystackTests(TestCase):
         self.assertEqual(Membership.objects.count(), 1)
         mock_urlopen.assert_called_once()
 
-    @override_settings(PAYSTACK_SECRET_KEY='test-secret')
+    @override_settings(PAYSTACK_SECRET_KEY='test-secret', PAYMENTS_ENABLED=True)
     @patch('party.views.views.urlopen')
     @patch.object(Membership, 'is_free_registration_period', return_value=False)
     def test_payment_with_wrong_amount_does_not_create_membership(self, mock_free_period, mock_urlopen):
@@ -165,7 +165,7 @@ class MembershipPaystackTests(TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertEqual(Membership.objects.count(), 0)
 
-    @override_settings(PAYSTACK_SECRET_KEY=None)
+    @override_settings(PAYSTACK_SECRET_KEY=None, PAYMENTS_ENABLED=True)
     def test_payment_verification_requires_backend_secret_key(self):
         response = self.client.post(
             '/api/memberships/verify-payment/',
@@ -234,7 +234,7 @@ class MembershipPaystackTests(TestCase):
         self.assertEqual(response.data['payment_status'], 'completed')
         self.assertEqual(Membership.objects.count(), 1)
 
-    @override_settings(PAYSTACK_SECRET_KEY='test-secret')
+    @override_settings(PAYSTACK_SECRET_KEY='test-secret', PAYMENTS_ENABLED=True)
     @patch('party.views.views.urlopen')
     @patch.object(Membership, 'is_free_registration_period', return_value=False)
     def test_youth_pwd_rate_is_verified_and_saved(self, mock_free_period, mock_urlopen):

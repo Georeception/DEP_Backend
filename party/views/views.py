@@ -273,6 +273,12 @@ class MembershipViewSet(viewsets.ModelViewSet):
         url_path='verify-payment',
     )
     def verify_payment(self, request):
+        if not settings.PAYMENTS_ENABLED:
+            return Response(
+                {'detail': 'Payments coming soon.'},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+
         secret_key = settings.PAYSTACK_SECRET_KEY
         if not secret_key:
             return Response(
